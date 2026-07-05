@@ -1,0 +1,64 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{multirow}
+\begin{document}
+
+% ---------------------------------------------------
+% Table I: Ablation Study Results
+% ---------------------------------------------------
+\begin{table}[ht]
+\centering
+\caption{Feature Set Ablation Study (Random Forest)}
+\label{tab:ablation}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Feature Set} & \textbf{5-Fold Mean Accuracy (\%)} & \textbf{Mean F1-Score} \\
+\midrule
+Set A: Spectral Bands (5 Features)      & 95.47 & 0.972 \\
+Set B: Base Features (9 Features)       & 94.68 & 0.967 \\
+Set C: Engineered Continuous (13 Features) & \textbf{99.84} & \textbf{0.999} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------
+% Table II: Model Comparison Results
+% ---------------------------------------------------
+\begin{table}[ht]
+\centering
+\caption{Model Performance Comparison (13 Engineered Features)}
+\label{tab:model_comparison}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{ROC-AUC} \\
+\midrule
+Logistic Regression & 98.90\% & 0.986 & 1.000 & 0.993 & 0.999 \\
+k-Nearest Neighbors & 99.68\% & 0.998 & 0.998 & 0.998 & 0.999 \\
+Decision Tree       & 99.84\% & 0.998 & 1.000 & 0.999 & 0.996 \\
+SVM (RBF)           & 98.12\% & 0.977 & 1.000 & 0.988 & 0.999 \\
+Random Forest       & \textbf{99.84\%} & \textbf{0.998} & \textbf{1.000} & \textbf{0.999} & \textbf{0.999} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------
+% Table III: Component Latency Benchmark
+% ---------------------------------------------------
+\begin{table}[ht]
+\centering
+\caption{HCI System Component Latency (1,000 iterations)}
+\label{tab:latency}
+\begin{tabular}{lccc}
+\toprule
+\textbf{System Component} & \textbf{Mean (ms)} & \textbf{95th Pctl (ms)} & \textbf{99th Pctl (ms)} \\
+\midrule
+Feature Construction & $<$ 0.05 & $<$ 0.1 & $<$ 0.2 \\
+Model Inference (RF) & $\sim$ 5.50 & 6.20 & 7.10 \\
+Deque Smoothing Logic & $<$ 0.01 & $<$ 0.05 & $<$ 0.1 \\
+\midrule
+\textbf{Total Effective Pipeline} & \textbf{$\sim$ 5.60} & \textbf{6.35} & \textbf{7.40} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

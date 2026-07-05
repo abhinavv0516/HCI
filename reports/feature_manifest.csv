@@ -1,0 +1,22 @@
+Feature Name,Formula,Source Columns,Role,Used for Label Construction,Used for Model Input,Duplicated or Highly Correlated
+delta,Absolute Bandpower (0.5-4 Hz),emotions.csv (Feature extraction flaw),Base Bandpower,No,Yes,No
+theta,Absolute Bandpower (4-8 Hz),emotions.csv (Feature extraction flaw),Base Bandpower,Yes,Yes,No
+alpha,Absolute Bandpower (8-12 Hz),emotions.csv (Feature extraction flaw),Base Bandpower,Yes,Yes,No
+beta,Absolute Bandpower (12-30 Hz),emotions.csv (Feature extraction flaw),Base Bandpower,Yes,Yes,No
+gamma,Absolute Bandpower (30-45 Hz),emotions.csv (Feature extraction flaw),Base Bandpower,Yes,Yes,No
+f1,Mean across pseudo-channels,emotions.csv (Feature extraction flaw),Statistical Descriptor,No,Yes,No
+f2,Standard Deviation across pseudo-channels,emotions.csv (Feature extraction flaw),Statistical Descriptor,No,Yes,No
+f3,Maximum across pseudo-channels,emotions.csv (Feature extraction flaw),Statistical Descriptor,No,Yes,No
+f4,Minimum across pseudo-channels,emotions.csv (Feature extraction flaw),Statistical Descriptor,No,Yes,No
+beta_alpha,beta / (alpha + 1e-6),beta & alpha,Cognitive Index,Yes,Yes,No
+theta_alpha,theta / (alpha + 1e-6),theta & alpha,Cognitive Index,Yes,Yes,No
+stress_index,(beta + gamma) / (alpha + 1e-6),beta & gamma & alpha,Cognitive Index,Yes,Yes,No
+engagement_index,beta / (alpha + theta + 1e-6),beta & alpha & theta,Cognitive Index,Yes,Yes,No
+gamma_power,gamma,gamma,Cognitive Index,Yes,No,YES (Duplicate of gamma. Excluded from X.)
+is_focus,beta_alpha > mean,beta_alpha,Label Generation Flag,Yes,No,Leakage risk (Excluded from X)
+is_memory,gamma > mean,gamma,Label Generation Flag,Yes,No,Leakage risk (Excluded from X)
+is_relaxed,theta_alpha < mean,theta_alpha,Label Generation Flag,Yes,No,Leakage risk (Excluded from X)
+is_stressed,stress_index > mean,stress_index,Label Generation Flag,Yes,No,Leakage risk (Excluded from X)
+is_engaged,engagement_index > mean,engagement_index,Label Generation Flag,Yes,No,Leakage risk (Excluded from X)
+score,is_focus+is_memory+is_relaxed+is_stressed+is_engaged,is_* flags,Activation Sum,Yes,No,Leakage risk (Excluded from X)
+label,score >= 3,score,Target Ground Truth,Yes,No,Leakage risk (Excluded from X)
